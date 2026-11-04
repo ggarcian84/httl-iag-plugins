@@ -1,0 +1,6 @@
+{
+  "name": "iag-transform",
+  "version": "2.0.0",
+  "description": "Estándar de herramientas de analítica IAG Transform (skill procurement-analytics-app-v2).",
+  "author": { "name": "IAG Transform" }
+}

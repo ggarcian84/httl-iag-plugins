@@ -1,0 +1,7 @@
+python-pptx>=1.0
+lxml
+Pillow
+numpy
+beautifulsoup4
+playwright   # opcional: capturas de la interfaz (usa el Chrome/Edge instalado)
+pymupdf      # solo para regenerar iconos (fetch_icons.py)

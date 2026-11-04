@@ -1,0 +1,12 @@
+{
+  "name": "httl-iag-plugins",
+  "description": "Marketplace de plugins y skills de Claude del equipo HTTL (NTT DATA) para IAG. Uso interno.",
+  "owner": { "name": "NTT DATA HTTL - equipo IAG" },
+  "plugins": [
+    {
+      "name": "iag-transform",
+      "source": "./plugins/iag-transform",
+      "description": "Estándar de herramientas de analítica IAG Transform: construir, renovar o extender herramientas HTML con el formato de la casa (skill procurement-analytics-app-v2)."
+    }
+  ]
+}

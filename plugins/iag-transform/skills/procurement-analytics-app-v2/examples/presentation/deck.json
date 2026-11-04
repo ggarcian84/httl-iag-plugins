@@ -1,0 +1,336 @@
+{
+ "tool": "RFP Comparator",
+ "meta": {
+  "title": "RFP Comparator - tool presentation",
+  "author": "IAG Transform"
+ },
+ "slides": [
+  {
+   "kind": "cover",
+   "section": "Cover",
+   "eyebrow": "RFP COMPARATOR",
+   "title": "Compare tender offers on one page",
+   "subtitle": "Set up the tender, line up every supplier's offer and see compliance and ranking together.",
+   "pills": [
+    "Set up",
+    "Compare",
+    "Rank"
+   ],
+   "monogram": "RFP",
+   "tiles": [
+    {
+     "icon": "iag-settings",
+     "label": "Setup"
+    },
+    {
+     "icon": "iag-box",
+     "label": "Offers"
+    },
+    {
+     "icon": "iag-shield-check",
+     "label": "Compliance"
+    },
+    {
+     "icon": "iag-chart-column",
+     "label": "Results"
+    }
+   ],
+   "evidence": "h1 RFP Comparator; tabs Setup, Evaluation, Results"
+  },
+  {
+   "kind": "section",
+   "section": "Why it matters",
+   "title": "Why it matters",
+   "number": "01",
+   "items": "auto",
+   "subtitle": "The challenge and what you get"
+  },
+  {
+   "kind": "before_after",
+   "title": "From separate offers to one comparison",
+   "lead": "Every supplier answers in its own way; the tool puts them side by side.",
+   "before": {
+    "label": "THE CHALLENGE",
+    "headline": "Offers arrive in different shapes",
+    "points": [
+     "Prices, weights and compliance in separate files",
+     "No common reference to compare against",
+     "Dates and milestones tracked by hand"
+    ]
+   },
+   "after": {
+    "label": "WITH THE TOOL",
+    "headline": "One view of the whole tender",
+    "points": [
+     "Each offer shown against the reference",
+     "Compliance next to the price",
+     "Key dates of the tender in one place"
+    ]
+   },
+   "evidence": "Offers table 'Compared with the reference'; Timeline 'Key dates'; Compliance section"
+  },
+  {
+   "kind": "tabs",
+   "title": "What you get",
+   "lead": "Three things the tool does for your team.",
+   "columns": [
+    {
+     "icon": "iag-settings",
+     "title": "Set up",
+     "subtitle": "The tender in one place",
+     "bullets": [
+      "Tender name, deadline and budget",
+      "Key dates of the process"
+     ]
+    },
+    {
+     "icon": "iag-box",
+     "title": "Evaluate",
+     "subtitle": "Offers and compliance",
+     "bullets": [
+      "Offer and difference to the reference",
+      "Compliance status and weight per supplier"
+     ]
+    },
+    {
+     "icon": "iag-chart-column",
+     "title": "Decide",
+     "subtitle": "Ranking of the offers",
+     "bullets": [
+      "Final ranking of suppliers",
+      "Export the results to PowerPoint"
+     ]
+    }
+   ],
+   "evidence": "Tabs Setup, Evaluation, Results; Export PPT button"
+  },
+  {
+   "kind": "section",
+   "section": "What you can do",
+   "title": "What you can do",
+   "number": "02",
+   "items": "auto",
+   "subtitle": "Evaluate offers with confidence"
+  },
+  {
+   "kind": "feature",
+   "title": "Compare each offer to the reference",
+   "lead": "Every supplier's price, difference and compliance in a single table.",
+   "image": "04_evaluation-view.png",
+   "focus": [
+    0,
+    38,
+    100
+   ],
+   "points": [
+    {
+     "title": "Difference to the reference",
+     "text": "Green for cheaper, red for more expensive."
+    },
+    {
+     "title": "Compliance at a glance",
+     "text": "Compliant, partial or non-compliant per supplier."
+    }
+   ],
+   "io": {
+    "inputs": "Supplier offers and weights",
+    "outputs": "Offer table with difference and compliance",
+    "benefit": "See price and compliance together"
+   },
+   "evidence": "Offers table headers: Supplier, Offer, vs reference, Compliance, Weight %"
+  },
+  {
+   "kind": "gallery",
+   "title": "Everything about the tender",
+   "lead": "Setup and timeline keep the tender's context next to the results.",
+   "items": [
+    {
+     "image": "02_setup-tender-setup.png",
+     "icon": "iag-settings",
+     "title": "Tender setup",
+     "text": "Name, deadline, currency and budget."
+    },
+    {
+     "image": "03_setup-timeline.png",
+     "icon": "iag-calendar-check",
+     "title": "Timeline",
+     "text": "Issue, clarifications, deadline and award."
+    },
+    {
+     "image": "04_evaluation-view.png",
+     "focus": [
+      0,
+      30,
+      100
+     ],
+     "icon": "iag-shield-check",
+     "title": "Compliance",
+     "text": "Check each offer against the requirements."
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "section": "How it works",
+   "title": "How it works",
+   "number": "03",
+   "items": "auto",
+   "subtitle": "From the offers to a ranking"
+  },
+  {
+   "kind": "flow",
+   "title": "Three steps to a ranking",
+   "lead": "Work through the tabs from left to right.",
+   "steps": [
+    {
+     "title": "Set up the tender",
+     "icon": "iag-settings",
+     "text": "Enter the tender data and key dates.",
+     "input": "Tender data",
+     "output": "Reference and timeline"
+    },
+    {
+     "title": "Evaluate the offers",
+     "icon": "iag-box",
+     "text": "Review each offer and its compliance.",
+     "input": "Offers and weights",
+     "output": "Comparison"
+    },
+    {
+     "title": "Read the results",
+     "icon": "iag-chart-column",
+     "text": "See the ranking and export it.",
+     "input": "Evaluation",
+     "output": "Ranking and PPT"
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "title": "What you need to get started",
+   "lead": "Simple requirements.",
+   "style": "gradient",
+   "cards": [
+    {
+     "icon": "globe",
+     "title": "Runs in your browser",
+     "text": "A single HTML file; no installation."
+    },
+    {
+     "icon": "file-spreadsheet",
+     "title": "Your offers in Excel",
+     "text": "Offers are loaded from a spreadsheet."
+    },
+    {
+     "icon": "iag-shield-check",
+     "title": "Compliance included",
+     "text": "Each offer is checked against the requirements."
+    },
+    {
+     "icon": "iag-flag",
+     "title": "Clear dates",
+     "text": "Key milestones of the tender in view."
+    }
+   ]
+  },
+  {
+   "kind": "closing",
+   "section": "Closing",
+   "title": "Ready to compare your offers?",
+   "subtitle": "Turn tender offers into one comparison you can explain.",
+   "points": [
+    {
+     "title": "Set up",
+     "text": "The tender in one place",
+     "icon": "iag-settings"
+    },
+    {
+     "title": "Evaluate",
+     "text": "Price and compliance together",
+     "icon": "iag-box"
+    },
+    {
+     "title": "Decide",
+     "text": "A ranking you can share",
+     "icon": "iag-chart-column"
+    }
+   ],
+   "cta": {
+    "title": "See it with your own offers",
+    "text": "Ask for a walkthrough using your data.",
+    "contact": []
+   }
+  }
+ ],
+ "pitch": {
+  "eyebrow": "RFP COMPARATOR",
+  "title": "Tender offers never arrive comparable. Now they do.",
+  "highlight": "Now they do.",
+  "subtitle": "Line up every supplier's offer against the same reference and see compliance and ranking together.",
+  "problems": [
+   {
+    "icon": "file-x",
+    "title": "Offers in separate files",
+    "text": "Prices, weights and compliance apart"
+   },
+   {
+    "icon": "scale",
+    "title": "No common reference",
+    "text": "Nothing to compare each offer against"
+   },
+   {
+    "icon": "calendar",
+    "title": "Dates tracked by hand",
+    "text": "Key milestones of the process"
+   }
+  ],
+  "solution": {
+   "label": "WITH RFP COMPARATOR",
+   "headline": "One view of the whole tender",
+   "points": [
+    {
+     "icon": "iag-box",
+     "title": "Offers against the reference",
+     "text": "Difference at a glance"
+    },
+    {
+     "icon": "iag-shield-check",
+     "title": "Compliance next to price",
+     "text": "Status per supplier"
+    },
+    {
+     "icon": "iag-chart-column",
+     "title": "Ranking of suppliers",
+     "text": "Ready to export"
+    },
+    {
+     "icon": "iag-settings",
+     "title": "Key dates in one place",
+     "text": "Timeline of the tender"
+    }
+   ]
+  },
+  "image": "04_evaluation-view.png",
+  "focus": [
+   0,
+   0,
+   60
+  ],
+  "punch": [
+   {
+    "icon": "iag-settings",
+    "label": "Set up"
+   },
+   {
+    "icon": "iag-box",
+    "label": "Compare"
+   },
+   {
+    "icon": "iag-chart-column",
+    "label": "Rank"
+   }
+  ],
+  "notes": "One-slide pitch: the problem of comparing tenders and what the tool does about it.",
+  "evidence": "Same sources as the Why it matters slide: Offers table 'Compared with the reference', Timeline 'Key dates', Compliance section, Results ranking"
+ }
+}

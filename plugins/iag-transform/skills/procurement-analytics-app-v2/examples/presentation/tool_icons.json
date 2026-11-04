@@ -1,0 +1,73 @@
+{
+ "accent": "slate",
+ "tabs": [
+  {
+   "view": "setup",
+   "title": "Setup",
+   "icon": "iag-settings"
+  },
+  {
+   "view": "eval",
+   "title": "Evaluation",
+   "icon": "iag-box"
+  },
+  {
+   "view": "res",
+   "title": "Results",
+   "icon": "iag-chart-column"
+  }
+ ],
+ "sections": [
+  {
+   "id": "setup",
+   "title": "Tender setup",
+   "icon": "iag-settings",
+   "tab": "setup"
+  },
+  {
+   "id": "time",
+   "title": "Timeline",
+   "icon": "iag-calendar-check",
+   "tab": "setup"
+  },
+  {
+   "id": "offers",
+   "title": "Offers",
+   "icon": "iag-box",
+   "tab": "eval"
+  },
+  {
+   "id": "score",
+   "title": "Compliance",
+   "icon": "iag-shield-check",
+   "tab": "eval"
+  },
+  {
+   "id": "res",
+   "title": "Results",
+   "icon": "iag-chart-column",
+   "tab": "res"
+  }
+ ],
+ "buttons": [
+  {
+   "title": "Tool presentation",
+   "icon": "presentation"
+  },
+  {
+   "title": "Guide",
+   "icon": "circle-help"
+  },
+  {
+   "title": "Export model",
+   "icon": "file-spreadsheet"
+  },
+  {
+   "title": "Export PPT",
+   "icon": "file-chart-column"
+  }
+ ],
+ "missing_for_deck": [
+  "file-chart-column"
+ ]
+}
