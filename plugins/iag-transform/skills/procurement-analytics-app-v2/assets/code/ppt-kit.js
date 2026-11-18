@@ -75,6 +75,14 @@ function pptOpcoRow(slide, OL, names, x, y, w, h) {
   items.forEach((i) => { const iw = i.w * k, ih = h * k; if (i.L) slide.addImage({ data: i.L.data, x: cx, y: y + (h - ih) / 2, w: iw, h: ih, altText: i.n }); else slide.addText(String(i.n), { x: cx, y, w: iw, h, fontFace: 'Arial', fontSize: 8, bold: true, color: PX.ink, margin: 0, valign: 'middle' }); cx += iw + gap * k; });
 }
 
+/* MRO supplier logos (PNG already, no rasterising): bundle = { logos:{key:[w,h,b64 png]}, aliases:{alias:key} } from `python scripts/mro_logos.py json "Name,..." out.json`.
+   pptMroLogos(bundle) -> { key: {data,w,h} } (same shape as pptOpcoPngs, so pptOpcoRow draws them: pass pptMroKey in place of the OPCO key). */
+function pptMroLogos(bundle) { const o = {}; Object.keys(bundle.logos).forEach((k) => { const [w, h, b] = bundle.logos[k]; o[k] = { data: 'data:image/png;base64,' + b, w, h }; }); return o; }
+const pptMroKey = (bundle, name) => bundle.aliases[String(name || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '')];
+/* Row of MRO supplier logos (a supplier with no logo is written by name). */
+function pptMroRow(slide, bundle, names, x, y, w, h) { const ML = pptMroLogos(bundle); const OL = {}; const ns = names.map((n, i) => { const k = pptMroKey(bundle, n); if (k) OL['k' + i] = ML[k]; return n; }); pptOpcoRowKeyed(slide, OL, ns, x, y, w, h); }
+function pptOpcoRowKeyed(slide, OL, names, x, y, w, h) { const items = names.map((n, i) => { const L = OL['k' + i]; return L ? { L, n, w: h * L.w / L.h } : { n, w: Math.max(0.5, String(n).length * 0.075) }; }); const gap = 0.18, tot = items.reduce((a, i) => a + i.w, 0) + gap * Math.max(0, items.length - 1), k = Math.min(1, w / tot); let cx = x; items.forEach((i) => { const iw = i.w * k, ih = h * k; if (i.L) slide.addImage({ data: i.L.data, x: cx, y: y + (h - ih) / 2, w: iw, h: ih, altText: i.n }); else slide.addText(String(i.n), { x: cx, y, w: iw, h, fontFace: 'Arial', fontSize: 8, bold: true, color: PX.ink, margin: 0, valign: 'middle' }); cx += iw + gap * k; }); }
+
 const PW=10, PH=5.625, PM=0.45;
 
 /* number helpers: values in millions with 2 decimals, true minus, en dash for blanks/zero */

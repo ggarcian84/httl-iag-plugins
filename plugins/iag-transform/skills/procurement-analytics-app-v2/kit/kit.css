@@ -461,3 +461,10 @@ input[type=range]{accent-color:var(--accent)}
 .opco-logo{display:block;height:16px;width:auto;max-width:120px}
 .opco-plus{margin:0 6px;color:var(--muted);font-weight:700;line-height:1}
 .chip:has(input:checked) .opco-tag,.chip.active .opco-tag,.segmented button.active .opco-tag{background:#fff;border-radius:999px;padding:4px 9px}
+
+/* ---------- MRO supplier logos (Kit.mroTag): colour PNG on transparent; always on a light surface (white pill on dark or accent-coloured ones); never recoloured ---------- */
+.mro-tag{display:inline-flex;align-items:center;vertical-align:middle;line-height:0}
+.mro-logo{display:block;height:22px;width:auto;max-width:140px;object-fit:contain}
+.chip:has(input:checked) .mro-tag,.chip.active .mro-tag,.segmented button.active .mro-tag{background:#fff;border-radius:6px;padding:4px 8px}
+.mro-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.mro-wall .mro-cell{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px;background:#fff;border:1px solid var(--line,#e3e8ea);border-radius:10px}

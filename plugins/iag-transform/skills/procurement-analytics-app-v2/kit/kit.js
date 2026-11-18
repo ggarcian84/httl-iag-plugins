@@ -511,6 +511,15 @@
     const t = esc(name == null ? '' : name), L = OPCO_LOGOS[OPCO_KEYS[String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '')]]; h = h || 16;
     return L ? `<span class="opco-tag" title="${t}"><img class="opco-logo" src="data:image/svg+xml;base64,${L[2]}" width="${Math.round(h * L[0] / L[1])}" height="${h}" alt="${t}"></span>` : t;
   };
+  /* ---- MRO supplier logos: only the suppliers allowed for MRO (assets/template/mro_logos.dat). A tool embeds ONLY the ones it uses:
+     `python scripts/mro_logos.py js "AAR,Honeywell,..."` prints Kit.addMroLogos({key:[w,h,b64 png]}, {alias:key}); put it in the tool's script after kit.js.
+     A name with no logo (not an allowed supplier) is shown as text. ---- */
+  const MRO_LOGOS = {}, MRO_KEYS = {};
+  Kit.addMroLogos = function (logos, aliases) { Object.assign(MRO_LOGOS, logos); Object.assign(MRO_KEYS, aliases); Kit.mroLogos = MRO_LOGOS; Kit.mroKeys = MRO_KEYS; };
+  Kit.mroTag = function (name, h) {
+    const t = esc(name == null ? '' : name), L = MRO_LOGOS[MRO_KEYS[String(name || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '')]]; h = h || 22;
+    return L ? `<span class="mro-tag" title="${t}"><img class="mro-logo" src="data:image/png;base64,${L[2]}" width="${Math.round(h * L[0] / L[1])}" height="${h}" alt="${t}"></span>` : t;
+  };
   { const a = root.getAttribute('data-accent'); if (a && !['orange', 'slate', 'steel', 'peach'].includes(a)) Kit.setAccent(a); }
 
   /* ---- boot ---- */
