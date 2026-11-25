@@ -57,7 +57,7 @@
   const P = { on: false, m: null, strip: null, title: null, act: null, slot: null };
   function stripSetup() {
     const hdr = document.querySelector('.app-hdr'), h1 = hdr && hdr.querySelector('h1'); if (!h1 || P.strip) return;
-    const st = document.createElement('div'); st.className = 'hdr-strip ' + (hdr.classList.contains('has-img') ? 'has-img' : 'no-img');
+    const st = document.createElement('div'); st.className = 'hdr-strip ' + (hdr.classList.contains('has-img') ? 'has-img' : 'no-img') + (hdr.classList.contains('fg-light') ? ' fg-light' : '');
     const t = document.createElement('div'); t.className = 'strip-title'; t.textContent = h1.textContent; st.append(t); document.body.prepend(st);
     P.strip = st; P.title = t; P.act = hdr.querySelector('.hdr-actions');
     $$('.hdr-btn').forEach((b) => { if (!b.title) b.title = (b.textContent || b.getAttribute('aria-label') || '').trim(); });

@@ -139,7 +139,7 @@ body.has-img::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 .nav-dock,.subnav-bar{isolation:isolate}
 /* v2x: once stuck, the header band stays behind the pill and ends at its middle (the dark band with the tool name above, the page below; as in the reference screenshot) */
 html.is-stuck::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(var(--strip-h) + (var(--dock-h) + var(--subnav-h)) / 2);z-index:50;pointer-events:none;background:var(--slate-grad)}
-html.is-stuck:has(.hdr-strip.has-img)::before{background:linear-gradient(rgba(35,48,56,.5),rgba(35,48,56,.5)),var(--hdr-img) center var(--hdr-y,50%) / var(--hdr-size,cover) no-repeat fixed}
+html.is-stuck:has(.hdr-strip.has-img)::before{background:var(--hdr-img) var(--hdr-x,center) var(--hdr-y,50%) / var(--hdr-size,cover) no-repeat fixed}
 .is-stuck .subnav-bar:not([hidden]){box-shadow:0 14px 18px -16px rgba(35,48,56,.38)}
 .is-stuck .nav-dock-in{box-shadow:none}
 .is-stuck:not(:has(.subnav-bar:not([hidden]))) .nav-dock-in{box-shadow:0 14px 18px -16px rgba(35,48,56,.38)}
@@ -180,13 +180,14 @@ html.is-stuck:has(.hdr-strip.has-img)::before{background:linear-gradient(rgba(35
    JS sets --p (0 at the top … 1 when the dock reaches the strip) and moves the two pinned items; everything else in the header just scrolls. */
 .hdr-strip{position:fixed;top:0;left:0;right:0;z-index:65;height:var(--strip-h);pointer-events:none}
 .hdr-strip::before{content:"";position:absolute;inset:0;opacity:min(1,calc(var(--p,0)*4));background:var(--slate-grad);box-shadow:0 12px 30px -18px rgba(29,29,27,.65);transition:none}
-.hdr-strip.has-img::before{background:linear-gradient(rgba(35,48,56,.5),rgba(35,48,56,.5)),var(--hdr-img) var(--hdr-x,center) var(--hdr-y,50%) / var(--hdr-size,cover) no-repeat fixed}   /* the same photo: strip and header read as one piece */
-.strip-title{position:absolute;left:0;top:0;display:none;transform-origin:0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;
+.hdr-strip.has-img::before{display:none}   /* with a photo the strip paints nothing of its own: while scrolling, the title and the buttons glide over the header photo itself and, once pinned, over the same fixed photo that the band html.is-stuck::before paints; no band, edge or shadow appears */
+.hdr-strip{--hdr-fg:#233038} .hdr-strip:not(.has-img),.hdr-strip.fg-light{--hdr-fg:#fff}   /* strip title: same rule as the header text (dark on light zones of the photo, white with .fg-light or on the slate strip) */
+.strip-title{position:absolute;left:0;top:0;display:none;transform-origin:0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--hdr-fg,#fff);
   font-size:var(--fs-h1);font-weight:800;line-height:1.1;letter-spacing:-.025em;text-shadow:none;will-change:transform}
 .hdr-strip>.hdr-actions{position:absolute;left:0;top:0;right:auto;margin:0;pointer-events:auto;will-change:transform}
 .is-pinned .strip-title{display:block}
 .is-pinned .app-hdr h1{visibility:hidden}
-.is-pinned .app-hdr :is(.hdr-sub,.src-line,.meta,.conf-label){opacity:max(0,calc(1 - var(--p,0) * 3))}      /* what surrounds the pinned items fades while it scrolls away */
+.is-pinned .app-hdr :is(.hdr-sub,.src-line,.meta,.conf-label){opacity:max(0,calc(1 - var(--p,0) * 7))}      /* what surrounds the pinned items fades while it scrolls away */
 .hdr-actions.is-slot{visibility:hidden}
 
 /* ---------- Page and sections ---------- */
@@ -508,7 +509,7 @@ input[type=range]{accent-color:var(--accent)}
   const P = { on: false, m: null, strip: null, title: null, act: null, slot: null };
   function stripSetup() {
     const hdr = document.querySelector('.app-hdr'), h1 = hdr && hdr.querySelector('h1'); if (!h1 || P.strip) return;
-    const st = document.createElement('div'); st.className = 'hdr-strip ' + (hdr.classList.contains('has-img') ? 'has-img' : 'no-img');
+    const st = document.createElement('div'); st.className = 'hdr-strip ' + (hdr.classList.contains('has-img') ? 'has-img' : 'no-img') + (hdr.classList.contains('fg-light') ? ' fg-light' : '');
     const t = document.createElement('div'); t.className = 'strip-title'; t.textContent = h1.textContent; st.append(t); document.body.prepend(st);
     P.strip = st; P.title = t; P.act = hdr.querySelector('.hdr-actions');
     $$('.hdr-btn').forEach((b) => { if (!b.title) b.title = (b.textContent || b.getAttribute('aria-label') || '').trim(); });
