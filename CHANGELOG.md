@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.0
+- Nuevo botón **Help** (siempre el último de la barra de la cabecera, también en la franja fija al hacer scroll). Abre un diálogo con el equipo que desarrolla la herramienta, el correo para preguntas, comentarios y sugerencias, el owner, la distribución y un aviso de confidencialidad, todo en color plano. Los datos salen de un bloque JSON `#toolHelp` (`kit.js`, `kit.css`, ejemplos).
+- `SKILL.md`: al lanzar la skill pregunta equipo, correo de contacto, owner y distribución (paso 1c); si falta un dato el diálogo muestra "To be confirmed".
+
 ## 2.3.0
 - Sin degradados en los colores del tema: chips, iconos, botones, insignias, KPI destacada, cabecera sin foto y diapositivas en color plano; se quitan también los brillos de color (`kit.css`, `kit.js`, `accent-selector.js`, ejemplos, motor de presentaciones y `SKILL.md`). `--accent-grad` y `--slate-grad` conservan el nombre con un color plano.
 
