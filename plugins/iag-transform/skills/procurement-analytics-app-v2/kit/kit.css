@@ -361,11 +361,11 @@ input[type=range]{accent-color:var(--accent)}
 .help-head .icon-btn{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)} .help-head .icon-btn:hover{background:var(--accent);color:var(--on-accent);box-shadow:none}
 .help-body{display:grid;gap:14px;padding:22px 24px 24px;max-height:70vh;overflow:auto}
 .help-lead{margin:0;font-size:14px;color:var(--ink)}
-.help-contact{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-ctl,12px);background:var(--ctl-off)} .help-contact b{font-size:14px;font-weight:800;color:var(--ink)}
-.help-contact a{font-weight:700;color:var(--accent-ink);overflow-wrap:anywhere}
+.help-contact{display:grid;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-ctl,12px);background:var(--ctl-off)} .help-contact b{font-size:14px;font-weight:800;color:var(--ink)}
+.help-card a{font-weight:700;color:var(--accent-ink);overflow-wrap:anywhere}
 .help-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.help-card{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-ctl,12px);background:#fff}
-.help-card span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)} .help-card b{font-size:15px;font-weight:800;color:var(--ink)}
+.help-card{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-ctl,12px);background:#fff;min-width:0}
+.help-card span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)} .help-card b{font-size:15px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
 .help-tbc{font-weight:600;color:#819095}
 .help-banner{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-ctl,12px);background:#233038;color:#fff}
 .help-banner svg.ic[viewBox]{width:14px;height:14px;margin-top:3px;color:var(--accent);fill:currentColor;stroke:none} .help-banner b{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase} .help-banner p{margin:4px 0 0;font-size:13px;line-height:1.4;opacity:.92}

@@ -14,8 +14,8 @@
   const Kit = (window.Kit = { resets: {} });
 
   /* ---- Help (v2.4): ALWAYS the last button of the bar (added here when the markup has none). The modal is built from
-     the JSON block #toolHelp (type application/json) with the keys team, contact, owner, distribution, title? and banner?:{title,text};
-     a missing value reads "To be confirmed". Contact = the address for questions, feedback and suggestions. ---- */
+     the JSON block #toolHelp (type application/json) with the keys team, owner (e-mail), distribution, title? and banner?:{title,text};
+     a missing value reads "To be confirmed". Owner = the e-mail for questions, feedback and suggestions. ---- */
   const HELP_IC = '<circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/>';
   (function helpButton() {
     const bar = document.querySelector('.hdr-actions'); if (!bar || bar.querySelector('[data-act="help"]')) return;
@@ -29,7 +29,7 @@
       const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
       const v = (s) => (s && String(s).trim()) ? esc(String(s).trim()) : '<span class="help-tbc">To be confirmed</span>';
       const h1 = document.querySelector('.app-hdr h1'), name = (c.title || (h1 ? h1.textContent.trim() : 'Tool')) + ' Help';
-      const mail = c.contact && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.contact.trim()) ? `<a href="mailto:${esc(c.contact.trim())}">${esc(c.contact.trim())}</a>` : v(c.contact);
+      const mail = c.owner && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.owner.trim()) ? `<a href="mailto:${esc(c.owner.trim())}">${esc(c.owner.trim())}</a>` : v(c.owner);
       const nd = /not\s+authori[sz]ed/i.test(c.distribution || '');
       const bn = c.banner || (nd ? { title: 'Confidential · Not authorised for distribution', text: "For its authorised audience only. Do not copy, publish or distribute without the owner's approval." } : { title: 'Internal use only', text: 'Distribution: ' + (c.distribution || 'to be confirmed') + '.' });
       o = document.createElement('div'); o.id = 'toolHelpOv'; o.className = 'overlay'; o.hidden = true;
@@ -38,8 +38,8 @@
           <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
         <div class="help-body">
           <p class="help-lead">This tool has been developed by the <b>${v(c.team)}</b> team.</p>
-          <div class="help-contact"><b>Questions, feedback or suggestions?</b>${mail}</div>
-          <div class="help-grid"><div class="help-card"><span>Owner</span><b>${v(c.owner)}</b></div><div class="help-card"><span>Distribution</span><b>${v(c.distribution)}</b></div></div>
+          <div class="help-contact"><b>Questions, feedback or suggestions?</b>
+            <div class="help-grid"><div class="help-card"><span>Owner</span><b>${mail}</b></div><div class="help-card"><span>Distribution</span><b>${v(c.distribution)}</b></div></div></div>
           <div class="help-banner"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z" fill="currentColor" stroke="none"/></svg><div><b>${esc(bn.title)}</b><p>${esc(bn.text)}</p></div></div>
         </div></div>`;
       document.body.append(o);

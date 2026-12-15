@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1
+- Botón **Help**: el correo del owner y la distribución se agrupan en un recuadro «Questions, feedback or suggestions?» dentro del diálogo.
+- `SKILL.md` (paso 1c): al lanzar la skill se pregunta por el equipo, el correo del owner (solo el correo, sin nombre; es también la dirección para preguntas, comentarios y sugerencias) y la distribución. Si falta un dato, el diálogo muestra «To be confirmed».
+- `kit.css`, `kit.js` y los 3 ejemplos actualizados.
+
 ## 2.4.0
 - Nuevo botón **Help** (siempre el último de la barra de la cabecera, también en la franja fija al hacer scroll). Abre un diálogo con el equipo que desarrolla la herramienta, el correo para preguntas, comentarios y sugerencias, el owner, la distribución y un aviso de confidencialidad, todo en color plano. Los datos salen de un bloque JSON `#toolHelp` (`kit.js`, `kit.css`, ejemplos).
 - `SKILL.md`: al lanzar la skill pregunta equipo, correo de contacto, owner y distribución (paso 1c); si falta un dato el diálogo muestra "To be confirmed".

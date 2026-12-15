@@ -1,6 +1,6 @@
 {
   "name": "iag-transform",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Estándar de herramientas de analítica IAG Transform (skill procurement-analytics-app-v2), con logos de OPCO y de proveedores MRO permitidos.",
   "author": { "name": "IAG Transform" }
 }
