@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0
+- Sin degradados en los colores del tema: chips, iconos, botones, insignias, KPI destacada, cabecera sin foto y diapositivas en color plano; se quitan también los brillos de color (`kit.css`, `kit.js`, `accent-selector.js`, ejemplos, motor de presentaciones y `SKILL.md`). `--accent-grad` y `--slate-grad` conservan el nombre con un color plano.
+
+## 2.2.0
+- `SKILL.md`: descripción recortada a 915 caracteres (el límite al subir la skill es 1.024) y sin `: ` que pueda romper el YAML; mantiene las palabras que la activan (MRO supplier logos, Export model, Export PPT).
+
 ## 2.1.1
 - Cabecera con foto: al hacer scroll ya no aparece una banda de imagen con borde y sombra sobre la cabecera. El título y los botones se deslizan directamente sobre la foto hasta quedar fijados arriba, sin degradado oscuro ni capa propia (`kit.css`, `kit.js`, `SKILL.md` y los 3 ejemplos).
 - El título de la barra comprimida toma el color de texto de la cabecera (`--hdr-fg`; blanco con `.fg-light`).

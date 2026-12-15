@@ -50,7 +50,7 @@ const PAL = { theme: ['FFFFFF', '233038', 'E0F2F3', '1D1D1B', 'F15D22', 'F9A477'
     if (c !== 'F15D22') { if (i >= 0) { s[i] = s[1]; s[1] = c; } else { s[6] = s[1]; s[1] = c; } }
     const rgb = hx(c).join(',');
     const tokens = { '--accent': '#' + c, '--accent-rgb': rgb, '--accent-ink': '#' + ink, '--accent-icon': '#' + icon, '--accent-wash': '#' + wash, '--accent-soft': '#' + soft,
-      '--accent-grad': `linear-gradient(135deg,#${lo === c ? wash : lo} 0%,#${c} 55%,#${hi} 100%)`, '--on-accent': '#' + onAcc, '--tick': TICK(onAcc) };
+      '--accent-grad': '#' + c, '--on-accent': '#' + onAcc, '--tick': TICK(onAcc) };
     s.forEach((x, k) => (tokens['--c' + (k + 1)] = '#' + x));
     return { ok: true, ramp, accent: '#' + c, contrast: { onAccent: +cr.toFixed(2), ink: +ratio(ink, 'FFFFFF').toFixed(2), icon: +ratio(icon, 'FFFFFF').toFixed(2) }, tokens, series: s };
   };

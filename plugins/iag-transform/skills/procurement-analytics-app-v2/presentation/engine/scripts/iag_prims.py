@@ -12,7 +12,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
-from iag_theme import (EMU, FONT, G_BADGE, G_CHIP, G_LIGHT_BG, NAVY, ORANGE, PEACH, SH, SLATE, SW, WHITE, icon_path,
+from iag_theme import (EMU, FONT, G_BADGE, G_CHIP, G_LIGHT_BG, NAVY, ORANGE, ORANGE_LIGHT, PEACH, SH, SLATE, SW, WHITE, icon_path,
                        text_width)
 
 A = "http://schemas.openxmlformats.org/drawingml/2006/main"
@@ -38,9 +38,27 @@ def _color_el(parent, hexv: str, alpha: float | None = None):
     return c
 
 
+def _flat(fill, radial=False):
+    """House rule: theme colours are never graded. A brand gradient becomes ONE solid colour and a coloured glow disappears;
+    only white overlays and fades made with transparency over images stay."""
+    if not isinstance(fill, list):
+        return fill
+    hexes = [st[1].upper().lstrip("#") for st in fill]
+    if any(len(st) > 2 and st[2] < 100 for st in fill):
+        if not radial and all(h == WHITE for h in hexes):       # white "glass": one even tint
+            return (WHITE, sum(st[2] if len(st) > 2 else 100 for st in fill) / len(fill))
+        return None if radial and hexes[0] != WHITE else fill
+    if hexes[0] in (NAVY, WHITE):
+        return hexes[0]
+    if ORANGE in hexes or hexes[0] == ORANGE_LIGHT:     # ORANGE* already carry the tool's accent (studio.py)
+        return ORANGE
+    return hexes[0]
+
+
 def make_fill(fill, angle: float = 90, radial: bool = False):
     """fill: None | '#hex'/'hex' | [(pos, hex[, alpha]), ...] (degradado). angle en grados (0=→, 90=↓)."""
     holder = etree.Element(qn("a:holder"))
+    fill = _flat(fill, radial)
     if fill is None:
         _sub(holder, "a:noFill")
     elif isinstance(fill, str):

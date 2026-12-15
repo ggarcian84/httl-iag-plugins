@@ -10,7 +10,7 @@
   --ink:#233038; --ink-dark:#233038; --ink-soft:#415057; --muted:#819095; --line:#E6E9EA; --line-strong:#C1D1D3;
   --peach:#F9A477; --peach-light:#FDD9C4;
   --teal:#E0F2F3; --stripe:#F3F6F6; --page:#F3F6F6; --nav-bg:#F3F6F6; --panel:#FFFFFF; --panel-alt:#F3F6F6;
-  --slate-grad:linear-gradient(120deg,#233038,#415057);
+  --slate-grad:#233038;
   /* categorical series, always in this order */
   /* semantic colours: fixed meaning, never recoloured */
   --pos:#2F9E5B; --pos-bg:#E3F5EA; --pos-ink:#1C7A45;
@@ -35,21 +35,21 @@
    the checkbox tick and the series order of charts (the accent takes the lead slot c2; its usual slot takes c2's colour). Semantic colours never change. ---------- */
 :root,:root[data-accent="orange"]{
   --accent:#F15D22; --accent-rgb:241,93,34; --accent-ink:#C2400C; --accent-icon:#F15D22; --accent-wash:#FEEDE4; --accent-soft:#F9A477;
-  --accent-grad:linear-gradient(135deg,#F99357 0%,#F15D22 55%,#D95507 100%); --on-accent:#FFFFFF;
+  --accent-grad:var(--accent); --on-accent:#FFFFFF;
   --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   --c1:#415057; --c2:#F15D22; --c3:#C1D1D3; --c4:#F9A477; --c5:#819095; --c6:#233038; --c7:#FDD9C4;}
 :root[data-accent="slate"]{
   --accent:#415057; --accent-rgb:65,80,87; --accent-ink:#233038; --accent-icon:#415057; --accent-wash:#E5EBEF; --accent-soft:#C1D1D3;
-  --accent-grad:linear-gradient(135deg,#5F6D71 0%,#415057 55%,#313C41 100%); --on-accent:#FFFFFF;
+  --accent-grad:var(--accent); --on-accent:#FFFFFF;
   --c1:#F15D22; --c2:#415057; --c3:#C1D1D3; --c4:#F9A477; --c5:#819095; --c6:#233038; --c7:#FDD9C4;}
 :root[data-accent="steel"]{
   --accent:#819095; --accent-rgb:129,144,149; --accent-ink:#415057; --accent-icon:#5f6d71; --accent-wash:#F3F6F6; --accent-soft:#C1D1D3;
-  --accent-grad:linear-gradient(135deg,#B3BCBF 0%,#8499A3 55%,#8499A3 100%); --on-accent:#233038;
+  --accent-grad:var(--accent); --on-accent:#233038;
   --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23233038' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   --c1:#415057; --c2:#819095; --c3:#C1D1D3; --c4:#F9A477; --c5:#F15D22; --c6:#233038; --c7:#FDD9C4;}
 :root[data-accent="peach"]{
   --accent:#F9A477; --accent-rgb:249,164,119; --accent-ink:#C2400C; --accent-icon:#EE7432; --accent-wash:#FEEDE4; --accent-soft:#FDD9C4;
-  --accent-grad:linear-gradient(135deg,#F9BEA7 0%,#F9A477 55%,#F99357 100%); --on-accent:#233038;
+  --accent-grad:var(--accent); --on-accent:#233038;
   --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23233038' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   --c1:#415057; --c2:#F9A477; --c3:#C1D1D3; --c4:#F15D22; --c5:#819095; --c6:#233038; --c7:#FDD9C4;}
 *{box-sizing:border-box}
@@ -198,7 +198,7 @@ html.is-stuck:has(.hdr-strip.has-img)::before{background:var(--hdr-img) var(--hd
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .sec{position:relative;background:var(--panel);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:22px 26px 26px;scroll-margin-top:calc(var(--strip-h) + var(--dock-h) + var(--subnav-h) + 16px)}
 .sec-head{display:flex;align-items:flex-start;gap:14px;padding-right:44px}
-.sec-badge{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:14px;background:var(--accent-grad);color:var(--on-accent);box-shadow:0 10px 18px -10px rgba(var(--accent-rgb),.9)}
+.sec-badge{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:14px;background:var(--accent-grad);color:var(--on-accent);box-shadow:none}
 .sec-badge .ic{width:22px;height:22px}
 .sec-title{flex:1;min-width:0}
 .sec-title h2{display:flex;align-items:center;font-size:var(--fs-h2);font-weight:800;line-height:1.25;letter-spacing:-.01em}
@@ -284,7 +284,7 @@ html.is-stuck:has(.hdr-strip.has-img)::before{background:var(--hdr-img) var(--hd
 
 /* ---------- Buttons inside sections ---------- */
 .btn{display:inline-flex;align-items:center;gap:7px;height:var(--ctl-h);padding:0 14px;border:none;border-radius:var(--r-pill);font-size:13px;font-weight:700;cursor:pointer;transition:transform var(--t),background var(--t),color var(--t),box-shadow var(--t)}
-.btn-primary{background:var(--accent-grad);color:var(--on-accent);box-shadow:0 10px 20px -12px rgba(var(--accent-rgb),.9)}
+.btn-primary{background:var(--accent-grad);color:var(--on-accent);box-shadow:none}
 .btn-primary:hover{transform:translateY(-1px)}
 .btn-ghost{background:var(--ctl-off);color:var(--ink)} .btn-ghost:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--accent)}
 .btn-danger{background:var(--neg);color:#fff}
@@ -311,7 +311,7 @@ label.f{position:relative;display:grid;gap:5px} label.f>span{font-size:var(--fs-
 .chip input{position:absolute;opacity:0;pointer-events:none}
 .chip .count{font-size:11px;opacity:.75}
 .chip:hover{border-color:var(--accent);background:#fff}
-.chip:has(input:checked),.chip.active{background:var(--accent-grad);color:var(--on-accent);box-shadow:0 8px 16px -10px rgba(var(--accent-rgb),.9)}
+.chip:has(input:checked),.chip.active{background:var(--accent-grad);color:var(--on-accent);box-shadow:none}
 .chip:has(input:focus-visible){box-shadow:var(--ring)}
 .chip:has(input:disabled){opacity:.5;cursor:not-allowed}
 .segmented{display:inline-flex;gap:2px;padding:3px;border-radius:var(--r-pill);background:var(--ctl-off)}
@@ -364,7 +364,7 @@ input[type=range]{accent-color:var(--accent)}
 .gd-num{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:800;font-style:normal}
 .gd-empty{padding:20px;font-size:13px;color:var(--muted)}
 .guide-mark{position:fixed;z-index:80;display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--accent-grad);color:var(--on-accent);
-  font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 14px -4px rgba(var(--accent-rgb),.9)}
+  font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:none}
 .guide-mark:hover{transform:scale(1.12)}
 .guide-hl{outline:3px solid rgba(var(--accent-rgb),.85)!important;outline-offset:4px;border-radius:12px;box-shadow:0 0 0 9999px rgba(29,29,27,.08)!important}
 .guide-card{position:fixed;z-index:110;display:none;width:min(420px,calc(100vw - 32px));border-radius:18px;background:#fff;box-shadow:0 30px 70px -20px rgba(29,29,27,.55),0 0 0 1px rgba(35,48,56,.06)}
@@ -938,7 +938,7 @@ input[type=range]{accent-color:var(--accent)}
     if (c !== 'F15D22') { if (i >= 0) { s[i] = s[1]; s[1] = c; } else { s[6] = s[1]; s[1] = c; } }
     const rgb = hx(c).join(',');
     const tokens = { '--accent': '#' + c, '--accent-rgb': rgb, '--accent-ink': '#' + ink, '--accent-icon': '#' + icon, '--accent-wash': '#' + wash, '--accent-soft': '#' + soft,
-      '--accent-grad': `linear-gradient(135deg,#${lo === c ? wash : lo} 0%,#${c} 55%,#${hi} 100%)`, '--on-accent': '#' + onAcc, '--tick': TICK(onAcc) };
+      '--accent-grad': '#' + c, '--on-accent': '#' + onAcc, '--tick': TICK(onAcc) };
     s.forEach((x, k) => (tokens['--c' + (k + 1)] = '#' + x));
     return { ok: true, accent: '#' + c, contrast: { onAccent: +cr.toFixed(2), ink: +ratio(ink, 'FFFFFF').toFixed(2), icon: +ratio(icon, 'FFFFFF').toFixed(2) }, tokens, series: s };
   };

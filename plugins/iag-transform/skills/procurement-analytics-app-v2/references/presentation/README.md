@@ -1,6 +1,6 @@
 # Tool presentation: rules of the bundled engine
 
-The engine (`presentation/engine/`) turns the HTML of a tool into an editable `.pptx` in the IAG Transform brochure style (navy→accent gradients, cards, icon chips, windows with real screenshots; all native shapes, text and pictures). **The script does not decide the content: you read the analysis, write the narrative, and the engine lays it out consistently.** Never invent features, figures or benefits: every claim must be justifiable from the HTML (tooltips, headings, labels, code); write it in `evidence` on each slide.
+The engine (`presentation/engine/`) turns the HTML of a tool into an editable `.pptx` in the IAG Transform brochure style (flat navy and accent fills, cards, icon chips, windows with real screenshots; all native shapes, text and pictures). **The script does not decide the content: you read the analysis, write the narrative, and the engine lays it out consistently.** Never invent features, figures or benefits: every claim must be justifiable from the HTML (tooltips, headings, labels, code); write it in `evidence` on each slide.
 
 Files in this folder: `narrative.md` (**the single definition of the deck structure**, in Spanish, as written for the engine), `spec_schema.md` (the `deck.json` fields of every slide kind), the complete example deck is in `examples/presentation/deck.json` at the skill root. SKILL.md section 13b says *when* and *how it is embedded*; this file says *how the deck is made*.
 
@@ -24,7 +24,7 @@ Files in this folder: `narrative.md` (**the single definition of the deck struct
 The count is **not fixed**: the structure is (one-slide pitch → cover → 3 sections → closing; minimum 2 content slides per section, at most 4 sections) and the content decides the rest. Typical decks have **13–17 slides** (the one-slide pitch included) (`narrative.md` › what is omitted: no AI → no AI slide; single screen → no flow; minor features go to a `gallery`; never a "figures" slide from interface counts). The hard limit is the **size of the deck** (SKILL.md 13b), not the number of slides.
 
 ## Design rules (do not break them)
-- Headers as in the reference: title 34 pt bold top-left, subtitle 14 pt slate, white→cream background; cover, closing and separators with the dark gradient. Palette and Arial from `iag_theme.py`; the accent replaces the orange (`studio.py`).
+- Headers as in the reference: title 34 pt bold top-left, subtitle 14 pt slate, white→cream background; cover, closing and separators with the flat dark slate. Palette and Arial from `iag_theme.py`; the accent replaces the orange (`studio.py`).
 - Titles ≤ ~45 characters, cards ≤ ~110, 3–4 points per legend. If a text does not fit, shorten it.
 - One slide per relevant feature (purpose, inputs, outputs, benefit); do not repeat the same idea.
 - Real captures whenever they exist; `focus:[x%,y%,width%]` to enlarge the useful zone (text ≥ ~9 pt on screen). Numbered call-outs only if you can place them precisely (% of the visible zone).
